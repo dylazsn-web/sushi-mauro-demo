@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sushi Mauro · Sushi a domicilio en La Serena</title>
+    <meta name="description" content="Sushi en La Serena y Coquimbo. Pida por cantidad de cortes y envíe su pedido por WhatsApp; el lugar de entrega o retiro se coordina con el local." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#E5322B" />
+    <meta property="og:title" content="Sushi Mauro · Sushi a domicilio en La Serena" />
+    <meta property="og:description" content="Sushi en La Serena y Coquimbo. Pida por cantidad de cortes y envíe su pedido por WhatsApp; el lugar de entrega o retiro se coordina con el local." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:url" content="https://dylazsn-web.github.io/sushi-mauro-demo/" />
+    <meta property="og:image" content="https://dylazsn-web.github.io/sushi-mauro-demo/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-uO2QryDU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CnxBfVKT.css">
+  
+<style id="pedido-css">
+.pedido{position:relative;z-index:2;background:var(--arroz);color:var(--nori);padding:clamp(56px,9vw,120px) var(--margem) clamp(72px,9vw,120px);border-block:var(--borda) solid var(--nori);scroll-margin-top:0}
+.pedido__cab{max-width:1200px;margin:0 auto clamp(24px,3vw,40px)}
+.pedido__eti{display:inline-block;padding:5px 16px;border:2.5px solid var(--nori);border-radius:999px;background:var(--wasabi);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.pedido__titulo{margin:16px 0 12px;font-family:var(--ff-display);font-weight:400;font-size:clamp(38px,6vw,92px);line-height:1;color:var(--atum);text-shadow:var(--sombra)}
+.pedido__intro{max-width:58ch;font-size:clamp(16px,1.3vw,19px);font-weight:500}
+.pedido__cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);gap:clamp(24px,3vw,48px);align-items:start;max-width:1200px;margin:0 auto}
+.pedido__carta{min-width:0}
+.pedido__entrega{margin:0 0 28px;padding:0;border:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pedido__entrega legend{float:left;margin-right:6px;padding:0;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;line-height:46px}
+.pedido__radio{position:relative;cursor:pointer}
+.pedido__radio input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pedido__radio span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2.5px solid var(--nori);border-radius:999px;background:#fffaf0;font-weight:700;font-size:15px}
+.pedido__radio input:checked+span{background:var(--nori);color:var(--arroz);box-shadow:3px 3px 0 var(--atum)}
+.pedido__radio input:focus-visible+span{outline:3px solid var(--wasabi);outline-offset:3px}
+.pedido__solo{display:inline-block;margin:0 0 28px;padding:10px 20px;border:2.5px solid var(--nori);border-radius:999px;background:var(--nori);color:var(--arroz);font-weight:700;font-size:15px}
+.pedido__grupo{margin:0 0 30px}
+.pedido__grupo-titulo{margin:0 0 12px;font-family:var(--ff-display);font-weight:400;font-size:clamp(22px,2.4vw,32px);line-height:1.05;color:var(--indigo)}
+.pedido__lista{display:grid;gap:12px}
+.pitem{padding:14px 16px;border:3px solid var(--nori);border-radius:14px;background:#fffaf0;box-shadow:3px 3px 0 var(--nori)}
+.pitem.is-on{background:#fff;box-shadow:3px 3px 0 var(--wasabi);border-color:var(--nori)}
+.pitem__fila{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pitem__txt{min-width:0}
+.pitem__nombre{font-weight:700;font-size:17px;line-height:1.25}
+.pitem__detalle{font-size:14px;line-height:1.35;opacity:.75;margin-top:2px}
+.pitem__precio{margin-top:4px;font-family:var(--ff-display);font-size:16px;color:var(--atum)}
+.pitem__precio--sin{font-family:var(--ff-texto);font-weight:700;font-size:13px;color:var(--indigo)}
+.pitem__cant{display:flex;align-items:center;gap:6px;flex:none}
+.pitem__cant button{width:44px;height:44px;border:2.5px solid var(--nori);border-radius:50%;background:var(--wasabi);font-size:24px;line-height:1;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.pitem__cant button.pitem__menos{background:var(--arroz)}
+.pitem__cant button:disabled{opacity:.35;cursor:default}
+.pitem__n{min-width:30px;text-align:center;font-weight:700;font-size:19px}
+.pitem__nota{display:block;margin-top:10px}
+.pitem__nota[hidden]{display:none}
+.pitem__nota span{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.pedido input[type=text],.pedido input[type=date],.pedido input[type=time],.pedido textarea{width:100%;min-height:46px;padding:10px 12px;border:2.5px solid var(--nori);border-radius:12px;background:var(--arroz);color:var(--nori);font:inherit;font-size:16px}
+.pedido textarea{min-height:76px;resize:vertical}
+.guia{margin:0 0 30px;padding:18px;border:3px solid var(--nori);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--wasabi)}
+.guia__intro{margin:0 0 12px;font-size:15px;font-weight:500;max-width:60ch}
+.guia__bloque{margin:0 0 10px;font-size:15px;line-height:1.4}
+.guia__bloque b{color:var(--indigo)}
+.pedido__pie{margin-top:8px;font-size:14px;font-weight:700;opacity:.8}
+.pedido__resumen{position:sticky;top:calc(var(--nav-h) + 12px);padding:22px;border:4px solid var(--nori);border-radius:var(--raio);background:var(--nori);color:var(--arroz);box-shadow:6px 6px 0 var(--atum);scroll-margin-top:calc(var(--nav-h) + 12px)}
+.resumen__titulo{font-family:var(--ff-display);font-weight:400;font-size:28px;line-height:1;color:var(--salmao)}
+.resumen__vacio{margin-top:12px;opacity:.85}
+.resumen__lista{margin:14px 0 0;display:grid;gap:10px}
+.resumen__lista li{padding-bottom:10px;border-bottom:1.5px dashed rgba(247,238,219,.35);font-size:16px}
+.resumen__lista b{color:var(--wasabi)}
+.resumen__lista i{display:block;font-style:normal;font-size:14px;opacity:.85}
+.resumen__total{margin-top:14px;font-weight:700}
+.resumen__total small{display:block;font-weight:500;opacity:.8;font-size:13px;margin-top:2px}
+.resumen__campos{margin-top:16px;display:grid;gap:12px}
+.resumen__campos label>span{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.resumen__duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resumen__error{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--atum);color:#fff;font-weight:700;font-size:14px}
+.resumen__error[hidden]{display:none}
+.resumen__acciones{margin-top:16px;display:grid;gap:10px}
+.resumen__acciones .botao{width:100%;white-space:normal;text-align:center;height:auto;min-height:48px;padding:10px 18px}
+.resumen__acciones .botao--nori{background:transparent;color:var(--arroz);border-color:var(--arroz);box-shadow:none}
+.resumen__acciones a[aria-disabled=true]{opacity:.45;cursor:not-allowed;box-shadow:none;pointer-events:none}
+.resumen__conf{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:15px;cursor:pointer}
+.resumen__conf input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--wasabi)}
+.resumen__datos{margin-top:12px;font-size:15px;display:grid;gap:4px}
+.resumen__datos span{opacity:.75}
+.pedido__barra{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px var(--margem) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(22,24,27,.55));display:none}
+.pedido__barra .botao{width:100%;font-size:16px}
+@media (max-width:900px){
+  .pedido__cuerpo{grid-template-columns:minmax(0,1fr)}
+  .pedido__resumen{position:static}
+  .pedido__barra:not([hidden]){display:block}
+}
+@media (max-width:420px){
+  .pitem__fila{align-items:flex-start;flex-direction:column}
+  .pitem__cant{align-self:flex-end}
+  .resumen__duo{grid-template-columns:1fr}
+}
+.hero__hoje{background:rgba(22,24,27,.86);color:#F7EEDB;padding:8px 16px;border-radius:999px;text-shadow:none}
+.hero__hoje-texto{color:#F7EEDB}
+</style>
+  </head>
+  <body>
+    <div class="loader" aria-hidden="true">
+      <div class="loader__box">
+        <svg class="nigiri" viewBox="0 0 240 170" role="img">
+          <ellipse class="nigiri__sombra" cx="120" cy="150" rx="92" ry="10" />
+          <g class="nigiri__arroz">
+            <path d="M34 112c0-30 34-50 86-50s86 20 86 50c0 20-28 32-86 32s-86-12-86-32z" />
+            <g class="nigiri__graos">
+              <ellipse cx="62" cy="108" rx="7" ry="4" transform="rotate(-20 62 108)" />
+              <ellipse cx="88" cy="124" rx="7" ry="4" transform="rotate(15 88 124)" />
+              <ellipse cx="120" cy="132" rx="7" ry="4" transform="rotate(-8 120 132)" />
+              <ellipse cx="152" cy="124" rx="7" ry="4" transform="rotate(22 152 124)" />
+              <ellipse cx="178" cy="110" rx="7" ry="4" transform="rotate(-25 178 110)" />
+              <ellipse cx="106" cy="114" rx="6" ry="3.5" transform="rotate(30 106 114)" />
+              <ellipse cx="138" cy="112" rx="6" ry="3.5" transform="rotate(-30 138 112)" />
+            </g>
+          </g>
+          <ellipse class="nigiri__wasabi" cx="120" cy="70" rx="20" ry="8" />
+          <g class="nigiri__peixe">
+            <clipPath id="peixe-forma"><path d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" /></clipPath>
+            <path class="nigiri__salmao" d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" />
+            <g clip-path="url(#peixe-forma)" class="nigiri__gordura">
+              <path d="M40 120 90 20" /><path d="M78 120 128 20" /><path d="M116 120 166 20" /><path d="M154 120 204 20" /><path d="M192 120 242 20" />
+            </g>
+            <path class="nigiri__contorno" d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" />
+          </g>
+          <rect class="nigiri__nori" x="104" y="34" width="30" height="104" rx="4" transform="rotate(4 119 86)" />
+        </svg>
+        <p class="loader__passo" aria-live="polite">Cargando la carta…</p>
+      </div>
+      <svg class="loader__onda" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0h1440v40c-120 50-240 70-360 50S840 20 720 40 480 110 360 100 120 30 0 60z" /></svg>
+    </div>
+
+    <header class="nav">
+      <a class="nav__logo" href="#topo" aria-label="Sushi Mauro, inicio">MAURO<span lang="ja">すし</span></a>
+      <nav class="nav__links" aria-label="Secciones">
+        <a href="#cardapio" style="--r: -4deg">Menú</a>
+        <a href="#dia" style="--r: 3deg">Cómo pedir</a>
+        <a href="#visitar" style="--r: -2deg">Contacto</a>
+      </nav>
+      <a class="botao botao--nori nav__cta" href="#pedido" style="--r: -3deg"><span class="nav__cta-largo">Pedir por WhatsApp</span><span class="nav__cta-corto" aria-hidden="true">Pedir</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="topo">
+        <canvas class="petalas" data-camada="fundo" aria-hidden="true"></canvas>
+        <div class="moldura" aria-hidden="true">
+          <span class="moldura__rotulo moldura__rotulo--a">Pida por WhatsApp</span>
+          <span class="moldura__rotulo moldura__rotulo--b" lang="ja">すし · シャリ</span>
+          <span class="moldura__rotulo moldura__rotulo--c">Sushi por cortes</span>
+          <span class="moldura__rotulo moldura__rotulo--d">La Serena · Coquimbo</span>
+        </div>
+        <h1 class="hero__palavra" aria-label="Sushi Mauro" data-palavra="MAURO"><span>M</span><span>A</span><span>U</span><span>R</span><span>O</span></h1>
+        <canvas class="petalas" data-camada="meio" aria-hidden="true"></canvas>
+        <img src="./assets/recorte-1-nmcc6pwS.webp" alt="Roll apanado cortado, con camarón, queso crema y verdes" width="1408" height="1188" class="hero__barca" fetchpriority="high" />
+        <img src="./assets/utensilio-2-Bh5rBnQw.webp" alt="" width="800" height="773" class="hero__solto hero__hashi" draggable="false" />
+        <img src="./assets/utensilio-2-Bh5rBnQw.webp" alt="" width="800" height="773" class="hero__solto hero__hashi2" draggable="false" />
+        <img src="./assets/utensilio-3-BUZ83uG8.webp" alt="" width="700" height="680" class="hero__solto hero__pratinho" />
+        <img src="./assets/utensilio-4-B70N8liN.webp" alt="" width="600" height="566" class="hero__solto hero__shoyu" />
+        <canvas class="petalas" data-camada="frente" aria-hidden="true"></canvas>
+        <p class="hero__etiqueta">Sushi por cortes · La Serena y Coquimbo</p>
+        <svg class="selo" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="98" />
+          <defs><path id="selo-volta" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" /></defs>
+          <text><textPath href="#selo-volta" textLength="458" lengthAdjust="spacing">SUSHI • POR CORTES • LA SERENA • COQUIMBO •</textPath></text>
+          <text class="selo__meio" x="100" y="114" text-anchor="middle" lang="ja">すし</text>
+        </svg>
+        <p class="hero__frase">Elija cuántos cortes quiere, arme sus rolls y envíe su pedido por WhatsApp. El lugar de entrega o retiro se coordina con el local.</p>
+        <div class="hero__pedido">
+          <p class="hero__hoje"><span class="ponto"></span><span class="hero__hoje-texto">Atendiendo mar a jue, 15:00 a 22:30</span></p>
+          <a class="botao botao--arroz" href="#pedido">Pedir por WhatsApp</a>
+        </div>
+      </section>
+      <div class="faixas" aria-label="Platos de la casa">
+        <div class="faixa faixa--nori"><div class="faixa__trilho"><span class="faixa__item">Rolls por cortes<img src="./assets/mini-9-C8-S4i2D.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Mega promo 50 cortes<img src="./assets/mini-10-BuBZ3cVr.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Sushi burger<img src="./assets/mini-11-bDpgXCdH.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Gohan<img src="./assets/mini-12-CGP4coUb.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Nigiris mixtos<span class="faixa__bola"></span></span><span class="faixa__item">Hand rolls XL<span class="faixa__bola"></span></span></div></div>
+        <div class="faixa faixa--arroz"><div class="faixa__trilho faixa__trilho--volta"><span class="faixa__item">Hand rolls XL<span class="faixa__bola"></span></span><span class="faixa__item">Nigiris mixtos<span class="faixa__bola"></span></span><span class="faixa__item">Gohan<img src="./assets/mini-12-CGP4coUb.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Sushi burger<img src="./assets/mini-11-bDpgXCdH.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Mega promo 50 cortes<img src="./assets/mini-10-BuBZ3cVr.webp" alt="" width="200" height="200" loading="lazy" /></span><span class="faixa__item">Rolls por cortes<img src="./assets/mini-9-C8-S4i2D.webp" alt="" width="200" height="200" loading="lazy" /></span></div></div>
+      </div>
+      <section class="dia" id="dia" aria-label="El día en Sushi Mauro">
+        <div class="dia__palco">
+          <article class="hora" data-cor="#1E3A8A" data-texto="#F7EEDB">
+            <h2 class="hora__num">1</h2>
+            <h3 class="hora__titulo">Elija cantidad de cortes</h3>
+            <p class="hora__texto">Agregue sus promos de cortes, gohan, sushi burger y extras con los botones + y −. Escriba en la nota los ingredientes de sus rolls.</p>
+            <div class="hora__fotos hora__fotos--uma">
+              <img src="./assets/dia-13-J01HntOU.webp" alt="Rolls apanados rellenos de higo, nuez y queso" width="960" height="1200" loading="lazy" />
+            </div>
+          </article>
+          <article class="hora" data-cor="#F7EEDB" data-texto="#16181B">
+            <h2 class="hora__num">2</h2>
+            <h3 class="hora__titulo">Indique lugar y horario</h3>
+            <p class="hora__texto">Escriba en la nota general el lugar de entrega o retiro y el día y la hora que prefiere. El local lo coordina por WhatsApp.</p>
+            <div class="hora__fotos hora__fotos--uma">
+              <img src="./assets/dia-14-BLAjXu1X.webp" alt="Torta de sushi decorada con un moño rosado" width="960" height="1200" loading="lazy" />
+            </div>
+          </article>
+          <article class="hora" data-cor="#A8C83A" data-texto="#16181B">
+            <h2 class="hora__num">3</h2>
+            <h3 class="hora__titulo">Revise y envíe</h3>
+            <p class="hora__texto">Verá su pedido completo antes de enviarlo. Se abre WhatsApp con el mensaje ya escrito.</p>
+            <div class="hora__fotos hora__fotos--uma">
+              <img src="./assets/dia-15-BbopOaag.webp" alt="Camarones apanados sobre un plato blanco" width="960" height="1200" loading="lazy" />
+            </div>
+          </article>
+          <nav class="dia__horas" aria-label="Horarios">
+            <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+          </nav>
+        </div>
+      </section>
+      <section class="cardapio" id="cardapio" aria-label="Menú">
+        <div class="cardapio__palco">
+          <h2 class="cardapio__palavra">CORTES</h2>
+          <div class="cardapio__fila">
+            <article class="prato prato--arroz">
+              
+              <img src="./assets/menu-5-B41UY17y.webp" alt="Rolls apanados con camarón, palta y queso crema" width="800" height="800" loading="lazy" />
+              <div class="prato__topo"><h3>Rolls por cortes</h3></div>
+              <p class="prato__info">Desde 20 cortes, $9.000</p>
+              <p class="prato__desc">Arme sus rolls a su gusto: 1 proteína, 2 acompañamientos y envoltura. Promos de 20 a 100 cortes.</p>
+            </article>
+            <article class="prato prato--salmao">
+              <span class="prato__selo">Mega promo</span>
+              <img src="./assets/menu-6-Dv3FBzUx.webp" alt="Rolls con frutilla y queso envueltos en amarillo, junto a una frutilla" width="800" height="800" loading="lazy" />
+              <div class="prato__topo"><h3>Mega promo 50 cortes</h3><p class="prato__preco">$16.000</p></div>
+              
+              <p class="prato__desc">La promo de 50 cortes de la carta del local.</p>
+            </article>
+            <article class="prato prato--wasabi">
+              
+              <img src="./assets/menu-7-B0gh92kv.webp" alt="Sushi burger cortada, con pollo apanado, arroz y nori" width="800" height="800" loading="lazy" />
+              <div class="prato__topo"><h3>Sushi burger</h3></div>
+              <p class="prato__info">Desde $6.500</p>
+              <p class="prato__desc">Arroz envuelto en panko con ingredientes a elección. Tres precios y tres variedades en cada uno.</p>
+            </article>
+            <article class="prato prato--arroz">
+              
+              <img src="./assets/menu-8-BmzoE7sB.webp" alt="Bowl con bolitas de arroz con sésamo, zanahoria rallada y frutillas" width="800" height="800" loading="lazy" />
+              <div class="prato__topo"><h3>Gohan</h3></div>
+              <p class="prato__info">Desde $7.600</p>
+              <p class="prato__desc">Básico, normal o premium: bolitas de arroz, lechuga, bolitas de queso y zanahoria rallada.</p>
+            </article>
+            <article class="prato prato--atum">
+              
+              <div class="prato__sem-foto" aria-hidden="true"><p>Nigiris mixtos<span lang="ja">すし</span></p></div>
+              <div class="prato__topo"><h3>Nigiris mixtos</h3><p class="prato__preco">$7.000</p></div>
+              <p class="prato__info">6 nigiris</p>
+              <p class="prato__desc">Atún rojo, salmón, camarón y palta, con una salsa a elección.</p>
+            </article>
+            <article class="prato prato--salmao">
+              
+              <div class="prato__sem-foto" aria-hidden="true"><p>Hand rolls XL<span lang="ja">すし</span></p></div>
+              <div class="prato__topo"><h3>Hand rolls XL</h3><p class="prato__preco">$4.500</p></div>
+              <p class="prato__info">Cada uno</p>
+              <p class="prato__desc">1 proteína y 2 acompañamientos a elección.</p>
+            </article>
+          </div>
+          <a class="botao botao--wasabi cardapio__botao" href="#pedido">Armar mi pedido</a>
+        </div>
+      </section>
+      <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+        <div class="pedido__cab">
+          <p class="pedido__eti">Su pedido</p>
+          <h2 class="pedido__titulo" id="pedido-titulo">Arme su pedido</h2>
+          <p class="pedido__intro">Elija cuántos cortes quiere, indique sus ingredientes en las notas, revise el resumen y envíe su pedido por WhatsApp. El lugar de entrega o retiro y el total los confirma el local.</p>
+        </div>
+        <div class="pedido__cuerpo">
+          <div class="pedido__carta">
+            <p class="pedido__solo">Entrega o retiro: el lugar se coordina por WhatsApp</p>
+
+        <div class="guia">
+          <h3 class="pedido__grupo-titulo">Ingredientes para armar sus rolls</h3>
+          <p class="guia__intro">Cada roll lleva 1 proteína, 2 acompañamientos y 1 envoltura. Escriba su elección en la nota de la promo de cortes.</p>
+          <p class="guia__bloque"><b>Proteínas.</b> Pollo, cerdo, atún y kanikama. Con recargo de $800: salmón, atún rojo, camarón y carne. Proteínas empanizadas: +$700.</p>
+          <p class="guia__bloque"><b>Acompañamientos.</b> Palta, cebollín, morrón, aceituna, champiñón, nuez, queso crema, queso amarillo, choclo, frutilla, pepinillo, pepino, palmito, aceituna sevillana, mango, piña y cilantro.</p>
+          <p class="guia__bloque"><b>Envolturas.</b> Tempura panko, sésamo mixto, sésamo tostado, merkén, amapola, ciboulette, coco, nori, nori panko y tempura merkén. Con recargo de $2.000: palta, mango, queso crema y salmón.</p>
+          <p class="guia__bloque"><b>Envolturas mixtas.</b> Queso frutilla y queso mango (+$2.500). Queso salmón y queso palta (+$3.100).</p>
+        </div>
+
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Rolls por cortes</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="c20">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">20 cortes</p>
+                  <p class="pitem__detalle">Indique en la nota los ingredientes de sus rolls</p>
+                  <p class="pitem__precio">$9.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 20 cortes">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 20 cortes" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 20 cortes">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 20 cortes (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="c30">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">30 cortes</p>
+                  <p class="pitem__detalle">Indique en la nota los ingredientes de sus rolls</p>
+                  <p class="pitem__precio">$11.500</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 30 cortes">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 30 cortes" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 30 cortes">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 30 cortes (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="c40">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">40 cortes</p>
+                  <p class="pitem__detalle">Indique en la nota los ingredientes de sus rolls</p>
+                  <p class="pitem__precio">$14.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 40 cortes">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 40 cortes" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 40 cortes">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 40 cortes (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="c50">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">50 cortes (mega promo)</p>
+                  <p class="pitem__detalle">Indique en la nota los ingredientes de sus rolls</p>
+                  <p class="pitem__precio">$16.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 50 cortes (mega promo)">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 50 cortes (mega promo)" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 50 cortes (mega promo)">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 50 cortes (mega promo) (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="c60">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">60 cortes</p>
+                  <p class="pitem__detalle">Indique en la nota los ingredientes de sus rolls</p>
+                  <p class="pitem__precio">$21.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 60 cortes">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 60 cortes" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 60 cortes">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 60 cortes (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="c70">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">70 cortes</p>
+                  <p class="pitem__detalle">Indique en la nota los ingredientes de sus rolls</p>
+                  <p class="pitem__precio">$25.400</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 70 cortes">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 70 cortes" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 70 cortes">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 70 cortes (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="c80">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">80 cortes</p>
+                  <p class="pitem__detalle">Indique en la nota los ingredientes de sus rolls</p>
+                  <p class="pitem__precio">$27.800</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 80 cortes">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 80 cortes" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 80 cortes">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 80 cortes (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="c90">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">90 cortes</p>
+                  <p class="pitem__detalle">Indique en la nota los ingredientes de sus rolls</p>
+                  <p class="pitem__precio">$30.200</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 90 cortes">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 90 cortes" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 90 cortes">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 90 cortes (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="c100">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">100 cortes</p>
+                  <p class="pitem__detalle">Indique en la nota los ingredientes de sus rolls</p>
+                  <p class="pitem__precio">$33.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de 100 cortes">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de 100 cortes" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de 100 cortes">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para 100 cortes (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="c-mas">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Pedido grande: más de 100 cortes</p>
+                  <p class="pitem__detalle">Escriba en la nota la cantidad de cortes (por ejemplo 150 o 200). Cantidad y valor a confirmar por WhatsApp</p>
+                  <p class="pitem__precio pitem__precio--sin">Precio a confirmar por WhatsApp</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Pedido grande: más de 100 cortes">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Pedido grande: más de 100 cortes" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Pedido grande: más de 100 cortes">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Pedido grande: más de 100 cortes (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Para compartir</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="furai-cam">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Camarón Furai</p>
+                  <p class="pitem__detalle">7 piezas. Incluye 1 salsa a elección (soya o teriyaki). Mínimo 2 para reparto a domicilio</p>
+                  <p class="pitem__precio">$5.500</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Camarón Furai">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Camarón Furai" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Camarón Furai">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Camarón Furai (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="furai-pol">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Pollo Furai</p>
+                  <p class="pitem__detalle">7 piezas. Incluye 1 salsa a elección (soya o teriyaki). Mínimo 2 para reparto a domicilio</p>
+                  <p class="pitem__precio">$3.500</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Pollo Furai">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Pollo Furai" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Pollo Furai">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Pollo Furai (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="furai-veg">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Furai Veggie</p>
+                  <p class="pitem__detalle">7 piezas, trozos de choclillo y palta. Incluye 1 salsa a elección (soya o teriyaki). Mínimo 2 para reparto a domicilio</p>
+                  <p class="pitem__precio">$3.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Furai Veggie">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Furai Veggie" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Furai Veggie">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Furai Veggie (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="hand">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Hand rolls XL</p>
+                  <p class="pitem__detalle">Cada uno. 1 proteína y 2 acompañamientos a elección (indíquelos en la nota). Mínimo 2 para reparto a domicilio</p>
+                  <p class="pitem__precio">$4.500</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Hand rolls XL">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Hand rolls XL" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Hand rolls XL">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Hand rolls XL (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Sushi burger</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="sb-65">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Sushi burger $6.500</p>
+                  <p class="pitem__detalle">Arroz envuelto en panko. Elija 1: pollo, queso y palta; 2: pollo, queso y cebollín; 3: champiñón, queso, palta y aceituna. Indique el número en la nota. Incluye 1 salsa (soya o teriyaki)</p>
+                  <p class="pitem__precio">$6.500</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Sushi burger $6.500">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Sushi burger $6.500" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Sushi burger $6.500">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Sushi burger $6.500 (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="sb-75">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Sushi burger $7.500</p>
+                  <p class="pitem__detalle">Elija 1: salmón, queso, palta y aceituna; 2: pollo, queso, cebollín y palta; 3: cerdo, queso, champiñón y palta. Indique el número en la nota. Incluye 1 salsa (soya o teriyaki)</p>
+                  <p class="pitem__precio">$7.500</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Sushi burger $7.500">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Sushi burger $7.500" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Sushi burger $7.500">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Sushi burger $7.500 (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="sb-85">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Sushi burger $8.500</p>
+                  <p class="pitem__detalle">Elija 1: salmón, camarón apanado, queso y palta; 2: carne, pollo apanado, queso y cebollín; 3: kanikama, camarón apanado, queso y aceituna. Indique el número en la nota. Incluye 2 salsas (soya o teriyaki)</p>
+                  <p class="pitem__precio">$8.500</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Sushi burger $8.500">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Sushi burger $8.500" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Sushi burger $8.500">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Sushi burger $8.500 (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Gohan y nigiris</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="g-bas">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Gohan básico</p>
+                  <p class="pitem__detalle">Lechuga, bolitas de arroz, bolitas de queso y zanahoria rallada. 1 proteína y 2 acompañamientos a elección (en la nota). Incluye 1 salsa (soya o teriyaki)</p>
+                  <p class="pitem__precio">$7.600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Gohan básico">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Gohan básico" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Gohan básico">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Gohan básico (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="g-nor">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Gohan normal</p>
+                  <p class="pitem__detalle">1 proteína y 3 acompañamientos a elección (en la nota). Incluye 1 salsa (soya o teriyaki)</p>
+                  <p class="pitem__precio">$8.600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Gohan normal">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Gohan normal" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Gohan normal">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Gohan normal (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="g-pre">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Gohan premium</p>
+                  <p class="pitem__detalle">1 proteína y 3 acompañamientos a elección (en la nota). Incluye 2 salsas (soya o teriyaki)</p>
+                  <p class="pitem__precio">$9.600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Gohan premium">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Gohan premium" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Gohan premium">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Gohan premium (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="g-queso">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Extra gohan: queso (5 unidades)</p>
+                  
+                  <p class="pitem__precio">$600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Extra gohan: queso (5 unidades)">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Extra gohan: queso (5 unidades)" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Extra gohan: queso (5 unidades)">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Extra gohan: queso (5 unidades) (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="g-zan">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Extra gohan: zanahoria</p>
+                  
+                  <p class="pitem__precio">$600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Extra gohan: zanahoria">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Extra gohan: zanahoria" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Extra gohan: zanahoria">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Extra gohan: zanahoria (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="g-lech">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Extra gohan: lechuga</p>
+                  
+                  <p class="pitem__precio">$600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Extra gohan: lechuga">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Extra gohan: lechuga" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Extra gohan: lechuga">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Extra gohan: lechuga (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="g-mor">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Extra gohan: morrón</p>
+                  
+                  <p class="pitem__precio">$600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Extra gohan: morrón">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Extra gohan: morrón" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Extra gohan: morrón">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Extra gohan: morrón (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="g-ace">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Extra gohan: aceituna</p>
+                  
+                  <p class="pitem__precio">$600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Extra gohan: aceituna">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Extra gohan: aceituna" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Extra gohan: aceituna">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Extra gohan: aceituna (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="g-cha">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Extra gohan: champiñón</p>
+                  
+                  <p class="pitem__precio">$600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Extra gohan: champiñón">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Extra gohan: champiñón" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Extra gohan: champiñón">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Extra gohan: champiñón (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="g-pep">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Extra gohan: pepinillo</p>
+                  
+                  <p class="pitem__precio">$600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Extra gohan: pepinillo">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Extra gohan: pepinillo" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Extra gohan: pepinillo">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Extra gohan: pepinillo (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="g-pro">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Extra gohan: proteína, 3 unidades</p>
+                  <p class="pitem__detalle">Camarones, pollos o salmón: indíquelo en la nota</p>
+                  <p class="pitem__precio">$800</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Extra gohan: proteína, 3 unidades">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Extra gohan: proteína, 3 unidades" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Extra gohan: proteína, 3 unidades">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Extra gohan: proteína, 3 unidades (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="nigiri">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Nigiris mixtos</p>
+                  <p class="pitem__detalle">6 nigiris de atún rojo, salmón, camarón y palta. Incluye 1 salsa (soya o teriyaki). Topping a elección: merkén, sésamo tostado, sésamo mixto, amapola o ciboulette</p>
+                  <p class="pitem__precio">$7.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Nigiris mixtos">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Nigiris mixtos" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Nigiris mixtos">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Nigiris mixtos (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pedido__grupo">
+          <h3 class="pedido__grupo-titulo">Extras</h3>
+          <ul class="pedido__lista">
+            <li class="pitem" data-id="b125">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Bebida 1,25 L</p>
+                  
+                  <p class="pitem__precio">$1.600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Bebida 1,25 L">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Bebida 1,25 L" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Bebida 1,25 L">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Bebida 1,25 L (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="b15">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Bebida 1,5 L</p>
+                  
+                  <p class="pitem__precio">$2.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Bebida 1,5 L">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Bebida 1,5 L" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Bebida 1,5 L">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Bebida 1,5 L (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="b175">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Bebida 1,75 L</p>
+                  
+                  <p class="pitem__precio">$2.200</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Bebida 1,75 L">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Bebida 1,75 L" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Bebida 1,75 L">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Bebida 1,75 L (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="b20">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Bebida 2,0 L</p>
+                  
+                  <p class="pitem__precio">$2.500</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Bebida 2,0 L">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Bebida 2,0 L" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Bebida 2,0 L">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Bebida 2,0 L (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="s-soya">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Salsa soya o teriyaki extra</p>
+                  
+                  <p class="pitem__precio">$600</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Salsa soya o teriyaki extra">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Salsa soya o teriyaki extra" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Salsa soya o teriyaki extra">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Salsa soya o teriyaki extra (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="s-mor">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Salsa morrón caramelizado</p>
+                  
+                  <p class="pitem__precio">$800</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Salsa morrón caramelizado">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Salsa morrón caramelizado" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Salsa morrón caramelizado">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Salsa morrón caramelizado (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="s-mar">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Salsa maracuyá</p>
+                  
+                  <p class="pitem__precio">$800</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Salsa maracuyá">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Salsa maracuyá" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Salsa maracuyá">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Salsa maracuyá (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="s-ace">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Salsa acevichada</p>
+                  
+                  <p class="pitem__precio">$800</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Salsa acevichada">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Salsa acevichada" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Salsa acevichada">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Salsa acevichada (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="s-pic">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Salsa picante</p>
+                  
+                  <p class="pitem__precio">$800</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Salsa picante">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Salsa picante" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Salsa picante">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Salsa picante (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="p-ay">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Palitos ayuda</p>
+                  
+                  <p class="pitem__precio">$400</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Palitos ayuda">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Palitos ayuda" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Palitos ayuda">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Palitos ayuda (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="p-ex">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Palitos extra</p>
+                  
+                  <p class="pitem__precio">$300</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Palitos extra">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Palitos extra" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Palitos extra">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Palitos extra (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="jeng">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Jengibre</p>
+                  
+                  <p class="pitem__precio">$700</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Jengibre">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Jengibre" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Jengibre">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Jengibre (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="wasa">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Wasabi</p>
+                  
+                  <p class="pitem__precio">$500</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Wasabi">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Wasabi" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Wasabi">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Wasabi (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="ter330">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Salsa teriyaki en botella, 330 cc</p>
+                  
+                  <p class="pitem__precio">$3.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Salsa teriyaki en botella, 330 cc">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Salsa teriyaki en botella, 330 cc" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Salsa teriyaki en botella, 330 cc">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Salsa teriyaki en botella, 330 cc (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+            <li class="pitem" data-id="ter1l">
+              <div class="pitem__fila">
+                <div class="pitem__txt">
+                  <p class="pitem__nombre">Salsa teriyaki en botella, 1 L</p>
+                  
+                  <p class="pitem__precio">$6.000</p>
+                </div>
+                <div class="pitem__cant" role="group" aria-label="Cantidad de Salsa teriyaki en botella, 1 L">
+                  <button type="button" class="pitem__menos" aria-label="Quitar uno de Salsa teriyaki en botella, 1 L" disabled>−</button>
+                  <output class="pitem__n" aria-live="polite">0</output>
+                  <button type="button" class="pitem__mas" aria-label="Agregar uno de Salsa teriyaki en botella, 1 L">+</button>
+                </div>
+              </div>
+              <label class="pitem__nota" hidden>
+                <span>Nota para Salsa teriyaki en botella, 1 L (opcional)</span>
+                <input type="text" maxlength="140" autocomplete="off" />
+              </label>
+            </li>
+          </ul>
+        </div>
+            <p class="pedido__pie">Precios de referencia de la carta publicada por el local en Google Maps. Algunas opciones tienen recargo según el ingrediente; el local confirma el total.</p>
+          </div>
+          <aside class="pedido__resumen" id="pedido-resumen" aria-label="Resumen de su pedido"></aside>
+        </div>
+        <div class="pedido__barra" hidden>
+          <a class="botao botao--wasabi" href="#pedido-resumen"><span class="pedido__barra-n">0</span> en su pedido · Ver resumen</a>
+        </div>
+      </section>
+
+      <section class="mural" id="resenas" aria-label="Lo que dicen en Google">
+        <div class="mural__topo">
+          <h2>Lo que dicen en Google</h2>
+          <p>Reseñas publicadas en Google Maps. <span class="mural__dica">Arrástrelas para moverlas.</span></p>
+        </div>
+        <div class="mural__campo mural__campo--uma">
+          <figure class="polaroid polaroid--texto" style="--x: 6%; --y: 6%; --r: -7deg">
+            <span class="polaroid__aspas" aria-hidden="true">“</span>
+            <figcaption><span class="polaroid__estrelas" aria-label="5 de 5 estrellas">★★★★★</span>“Excelente, los mejores 🍣 de la cuarta región. Todo fresco, preparado en el momento y los precios super accesibles. Me encantan!”<cite>Maria santos · Google</cite></figcaption>
+          </figure>
+          <figure class="polaroid polaroid--texto" style="--x: 38%; --y: 14%; --r: 5deg">
+            <span class="polaroid__aspas" aria-hidden="true">“</span>
+            <figcaption><span class="polaroid__estrelas" aria-label="5 de 5 estrellas">★★★★★</span>“Los sushis son realmente MUY RICOS y a muy buenos precios. Siempre tienen ingredientes de buena calidad. Además, tienen variedad de productos para armar cortes y siempre disponibles.”<cite>Daniela Valenzuela · Google</cite></figcaption>
+          </figure>
+          <figure class="polaroid polaroid--texto" style="--x: 68%; --y: 4%; --r: -3deg">
+            <span class="polaroid__aspas" aria-hidden="true">“</span>
+            <figcaption><span class="polaroid__estrelas" aria-label="5 de 5 estrellas">★★★★★</span>“Como primer pedido quedamos demasiado conforme. Son demasiado ricooos, todos los ingredientes exquisitos. Buen olor, buen sabor, buen precio calidad.”<cite>Claudio Traslaviña rojas · Google</cite></figcaption>
+          </figure>
+        </div>
+      </section>
+      <div class="faixas faixas--uma" style="--antes: var(--salmao)" aria-hidden="true">
+        <div class="faixa faixa--nori faixa--avisos"><div class="faixa__trilho"><span class="faixa__item">Pida por cantidad de cortes<span class="faixa__bola"></span></span><span class="faixa__item">Entrega o retiro, a coordinar por WhatsApp<span class="faixa__bola"></span></span><span class="faixa__item">Precios de referencia de la carta publicada en Google Maps<span class="faixa__bola"></span></span><span class="faixa__item">Atendemos en La Serena y Coquimbo<span class="faixa__bola"></span></span></div></div>
+      </div>
+      <footer class="fecho" id="visitar">
+        <img src="./assets/recorte-16-DvgnU3B3.webp" alt="Rolls con frutilla y queso envueltos en amarillo, junto a una frutilla" width="1600" height="1508" class="fecho__combinado" loading="lazy" />
+        <div class="comanda">
+          <div class="comanda__papel">
+            <div class="comanda__topo"><p class="comanda__marca">MAURO</p><p class="comanda__mesa">COMANDA</p></div>
+            <p class="comanda__end">La Serena · Región de Coquimbo</p>
+            <ul class="comanda__horas">
+              <li><span>Mar a jue</span><i></i><span>15:00 a 22:30</span></li>
+              <li><span>Viernes</span><i></i><span>12:00 a 22:30</span></li>
+              <li><span>Sábado</span><i></i><span>13:00 a 22:30</span></li>
+              <li><span>Pedido</span><i></i><span>Por WhatsApp, entrega o retiro a coordinar</span></li>
+              <li><span>Total</span><i></i><span>Lo confirma el local</span></li>
+            </ul>
+            <div class="comanda__links">
+              <a href="#cardapio">Menú</a>
+              <a href="#dia">Cómo pedir</a>
+              <a href="https://wa.me/56930563609" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="comanda__tel" href="https://wa.me/56930563609" target="_blank" rel="noopener">+56 9 3056 3609</a>
+            </div>
+            <a class="botao botao--nori comanda__botao" href="#pedido">Pedir por WhatsApp</a>
+            <p class="comanda__obrigado">¡Arigatō! Vuelva con hambre.</p>
+            <p class="comanda__pe">© 2026 Sushi Mauro</p>
+          </div>
+        </div>
+        <p class="fecho__palavra" aria-hidden="true">MAURO</p>
+      </footer>
+    </main>
+
+    <p class="fresco" aria-hidden="true">¡Pídalo!</p>
+    <script type="application/json" id="datos-local">{"horarios":[{"horas":"15:00 a 22:30","dias":[2,3,4]},{"horas":"12:00 a 22:30","dias":[5]},{"horas":"13:00 a 22:30","dias":[6]}],"passos":["Cargando la carta…","Preparando el arroz…","Casi listo…","Listo para pedir"]}</script>
+  <script type="application/json" id="pedido-datos">{"nombre":"Sushi Mauro","whatsapp":"56930563609","etiqueta":"Su pedido","titulo":"Arme su pedido","intro":"Elija cuántos cortes quiere, indique sus ingredientes en las notas, revise el resumen y envíe su pedido por WhatsApp. El lugar de entrega o retiro y el total los confirma el local.","entregas":[{"id":"coordinar","label":"Entrega o retiro: el lugar se coordina por WhatsApp","mensaje":"Entrega o retiro, lugar a coordinar por WhatsApp"}],"fecha":false,"saludo":"Hola Sushi Mauro, quisiera hacer un pedido","cierreMensaje":"Revisé este resumen y confirmo que es lo que quiero pedir. Quedo atento a que me confirmen el lugar de entrega o retiro y el total.","pieCarta":"Precios de referencia de la carta publicada por el local en Google Maps. Algunas opciones tienen recargo según el ingrediente; el local confirma el total.","guia":{"titulo":"Ingredientes para armar sus rolls","intro":"Cada roll lleva 1 proteína, 2 acompañamientos y 1 envoltura. Escriba su elección en la nota de la promo de cortes.","bloques":[{"t":"Proteínas","x":"Pollo, cerdo, atún y kanikama. Con recargo de $800: salmón, atún rojo, camarón y carne. Proteínas empanizadas: +$700."},{"t":"Acompañamientos","x":"Palta, cebollín, morrón, aceituna, champiñón, nuez, queso crema, queso amarillo, choclo, frutilla, pepinillo, pepino, palmito, aceituna sevillana, mango, piña y cilantro."},{"t":"Envolturas","x":"Tempura panko, sésamo mixto, sésamo tostado, merkén, amapola, ciboulette, coco, nori, nori panko y tempura merkén. Con recargo de $2.000: palta, mango, queso crema y salmón."},{"t":"Envolturas mixtas","x":"Queso frutilla y queso mango (+$2.500). Queso salmón y queso palta (+$3.100)."}]},"grupos":[{"titulo":"Rolls por cortes","items":[{"id":"c20","nombre":"20 cortes","detalle":"Indique en la nota los ingredientes de sus rolls","precio":9000},{"id":"c30","nombre":"30 cortes","detalle":"Indique en la nota los ingredientes de sus rolls","precio":11500},{"id":"c40","nombre":"40 cortes","detalle":"Indique en la nota los ingredientes de sus rolls","precio":14000},{"id":"c50","nombre":"50 cortes (mega promo)","detalle":"Indique en la nota los ingredientes de sus rolls","precio":16000},{"id":"c60","nombre":"60 cortes","detalle":"Indique en la nota los ingredientes de sus rolls","precio":21000},{"id":"c70","nombre":"70 cortes","detalle":"Indique en la nota los ingredientes de sus rolls","precio":25400},{"id":"c80","nombre":"80 cortes","detalle":"Indique en la nota los ingredientes de sus rolls","precio":27800},{"id":"c90","nombre":"90 cortes","detalle":"Indique en la nota los ingredientes de sus rolls","precio":30200},{"id":"c100","nombre":"100 cortes","detalle":"Indique en la nota los ingredientes de sus rolls","precio":33000},{"id":"c-mas","nombre":"Pedido grande: más de 100 cortes","detalle":"Escriba en la nota la cantidad de cortes (por ejemplo 150 o 200). Cantidad y valor a confirmar por WhatsApp"}]},{"titulo":"Para compartir","items":[{"id":"furai-cam","nombre":"Camarón Furai","detalle":"7 piezas. Incluye 1 salsa a elección (soya o teriyaki). Mínimo 2 para reparto a domicilio","precio":5500},{"id":"furai-pol","nombre":"Pollo Furai","detalle":"7 piezas. Incluye 1 salsa a elección (soya o teriyaki). Mínimo 2 para reparto a domicilio","precio":3500},{"id":"furai-veg","nombre":"Furai Veggie","detalle":"7 piezas, trozos de choclillo y palta. Incluye 1 salsa a elección (soya o teriyaki). Mínimo 2 para reparto a domicilio","precio":3000},{"id":"hand","nombre":"Hand rolls XL","detalle":"Cada uno. 1 proteína y 2 acompañamientos a elección (indíquelos en la nota). Mínimo 2 para reparto a domicilio","precio":4500}]},{"titulo":"Sushi burger","items":[{"id":"sb-65","nombre":"Sushi burger $6.500","detalle":"Arroz envuelto en panko. Elija 1: pollo, queso y palta; 2: pollo, queso y cebollín; 3: champiñón, queso, palta y aceituna. Indique el número en la nota. Incluye 1 salsa (soya o teriyaki)","precio":6500},{"id":"sb-75","nombre":"Sushi burger $7.500","detalle":"Elija 1: salmón, queso, palta y aceituna; 2: pollo, queso, cebollín y palta; 3: cerdo, queso, champiñón y palta. Indique el número en la nota. Incluye 1 salsa (soya o teriyaki)","precio":7500},{"id":"sb-85","nombre":"Sushi burger $8.500","detalle":"Elija 1: salmón, camarón apanado, queso y palta; 2: carne, pollo apanado, queso y cebollín; 3: kanikama, camarón apanado, queso y aceituna. Indique el número en la nota. Incluye 2 salsas (soya o teriyaki)","precio":8500}]},{"titulo":"Gohan y nigiris","items":[{"id":"g-bas","nombre":"Gohan básico","detalle":"Lechuga, bolitas de arroz, bolitas de queso y zanahoria rallada. 1 proteína y 2 acompañamientos a elección (en la nota). Incluye 1 salsa (soya o teriyaki)","precio":7600},{"id":"g-nor","nombre":"Gohan normal","detalle":"1 proteína y 3 acompañamientos a elección (en la nota). Incluye 1 salsa (soya o teriyaki)","precio":8600},{"id":"g-pre","nombre":"Gohan premium","detalle":"1 proteína y 3 acompañamientos a elección (en la nota). Incluye 2 salsas (soya o teriyaki)","precio":9600},{"id":"g-queso","nombre":"Extra gohan: queso (5 unidades)","precio":600},{"id":"g-zan","nombre":"Extra gohan: zanahoria","precio":600},{"id":"g-lech","nombre":"Extra gohan: lechuga","precio":600},{"id":"g-mor","nombre":"Extra gohan: morrón","precio":600},{"id":"g-ace","nombre":"Extra gohan: aceituna","precio":600},{"id":"g-cha","nombre":"Extra gohan: champiñón","precio":600},{"id":"g-pep","nombre":"Extra gohan: pepinillo","precio":600},{"id":"g-pro","nombre":"Extra gohan: proteína, 3 unidades","detalle":"Camarones, pollos o salmón: indíquelo en la nota","precio":800},{"id":"nigiri","nombre":"Nigiris mixtos","detalle":"6 nigiris de atún rojo, salmón, camarón y palta. Incluye 1 salsa (soya o teriyaki). Topping a elección: merkén, sésamo tostado, sésamo mixto, amapola o ciboulette","precio":7000}]},{"titulo":"Extras","items":[{"id":"b125","nombre":"Bebida 1,25 L","precio":1600},{"id":"b15","nombre":"Bebida 1,5 L","precio":2000},{"id":"b175","nombre":"Bebida 1,75 L","precio":2200},{"id":"b20","nombre":"Bebida 2,0 L","precio":2500},{"id":"s-soya","nombre":"Salsa soya o teriyaki extra","precio":600},{"id":"s-mor","nombre":"Salsa morrón caramelizado","precio":800},{"id":"s-mar","nombre":"Salsa maracuyá","precio":800},{"id":"s-ace","nombre":"Salsa acevichada","precio":800},{"id":"s-pic","nombre":"Salsa picante","precio":800},{"id":"p-ay","nombre":"Palitos ayuda","precio":400},{"id":"p-ex","nombre":"Palitos extra","precio":300},{"id":"jeng","nombre":"Jengibre","precio":700},{"id":"wasa","nombre":"Wasabi","precio":500},{"id":"ter330","nombre":"Salsa teriyaki en botella, 330 cc","precio":3000},{"id":"ter1l","nombre":"Salsa teriyaki en botella, 1 L","precio":6000}]}]}</script>
+<script id="pedido-js">
+(() => {
+  const cfg = JSON.parse(document.getElementById('pedido-datos').textContent);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fmt = (n) => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const items = new Map(cfg.grupos.flatMap((g) => g.items).map((i) => [i.id, i]));
+  const orden = [...items.keys()];
+  const estado = new Map();           // id -> { qty, nota }
+  const campos = { nombre: '', direccion: '', fecha: '', hora: '', general: '' };
+  let entrega = cfg.entregas[0].id;
+  let paso = 'edicion';               // 'edicion' | 'revision'
+  const el = $('#pedido-resumen');
+  const sec = $('#pedido');
+  const barra = $('.pedido__barra');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const lineas = () => orden.filter((id) => (estado.get(id)?.qty || 0) > 0).map((id) => ({ it: items.get(id), ...estado.get(id) }));
+  const cuenta = () => lineas().reduce((a, l) => a + l.qty, 0);
+  const totales = () => {
+    const ls = lineas();
+    const con = ls.filter((l) => l.it.precio);
+    return { subtotal: con.reduce((a, l) => a + l.it.precio * l.qty, 0), sinPrecio: ls.filter((l) => !l.it.precio), conPrecio: con.length };
+  };
+  const ent = () => cfg.entregas.find((e) => e.id === entrega);
+  const pideFecha = () => !!cfg.fecha && ent().id === 'retiro';
+
+  function fechaBonita(v) {
+    if (!v) return '';
+    const [a, m, d] = v.split('-').map(Number);
+    const dt = new Date(a, m - 1, d);
+    const dia = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][dt.getDay()];
+    return dia + ' ' + String(d).padStart(2, '0') + '-' + String(m).padStart(2, '0') + '-' + a;
+  }
+
+  function mensaje() {
+    const t = totales();
+    const L = [cfg.saludo, ''];
+    L.push('Entrega: ' + ent().mensaje);
+    if (ent().direccion) L.push('Dirección: ' + campos.direccion.trim());
+    if (pideFecha()) {
+      L.push('Día preferido: ' + fechaBonita(campos.fecha));
+      L.push('Hora preferida: ' + campos.hora);
+      L.push('(a confirmar por el local)');
+    }
+    if (campos.nombre.trim()) L.push('Nombre: ' + campos.nombre.trim());
+    L.push('', 'Mi pedido:');
+    lineas().forEach((l) => L.push('- ' + l.qty + ' x ' + l.it.nombre + (l.nota.trim() ? ' (nota: ' + l.nota.trim() + ')' : '')));
+    if (campos.general.trim()) L.push('', 'Nota general: ' + campos.general.trim());
+    L.push('');
+    if (t.conPrecio) L.push('Subtotal de referencia: ' + fmt(t.subtotal) + (t.sinPrecio.length ? ' (no incluye: ' + t.sinPrecio.map((l) => l.it.nombre).join(', ') + '; precio a confirmar)' : ''));
+    else L.push('Precio a confirmar por el local.');
+    L.push('Los precios son de referencia; el local confirma el total.');
+    L.push('', cfg.cierreMensaje);
+    return L.join('\n');
+  }
+  const waUrl = () => 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(mensaje());
+
+  function totalHtml() {
+    const t = totales();
+    if (!cuenta()) return '';
+    if (!t.conPrecio) return '<p class="resumen__total">Total a confirmar por WhatsApp</p>';
+    return '<p class="resumen__total">Subtotal de referencia: ' + fmt(t.subtotal) +
+      '<small>' + (t.sinPrecio.length ? 'No incluye: ' + t.sinPrecio.map((l) => esc(l.it.nombre)).join(', ') + ' (precio a confirmar por WhatsApp). ' : '') + 'Precios de referencia; el local confirma el total.</small></p>';
+  }
+
+  function pintaLista() {
+    $$('.pitem').forEach((li) => {
+      const e = estado.get(li.dataset.id) || { qty: 0, nota: '' };
+      $('.pitem__n', li).textContent = e.qty;
+      $('.pitem__menos', li).disabled = e.qty === 0;
+      li.classList.toggle('is-on', e.qty > 0);
+      $('.pitem__nota', li).hidden = e.qty === 0;
+    });
+    const n = cuenta();
+    $('.pedido__barra-n').textContent = n;
+    barra.hidden = n === 0;
+  }
+
+  function pintaResumen(error) {
+    const ls = lineas();
+    if (paso === 'revision') return pintaRevision();
+    const e = ent();
+    el.innerHTML =
+      '<h3 class="resumen__titulo">Su pedido</h3>' +
+      (ls.length
+        ? '<ul class="resumen__lista">' + ls.map((l) => '<li><b>' + l.qty + ' ×</b> ' + esc(l.it.nombre) + (l.nota.trim() ? '<i>Nota: ' + esc(l.nota.trim()) + '</i>' : '') + '</li>').join('') + '</ul>' + totalHtml()
+        : '<p class="resumen__vacio">Aún no agrega productos. Use los botones + de la carta.</p>') +
+      '<div class="resumen__campos">' +
+        '<label><span>Su nombre (opcional)</span><input type="text" data-c="nombre" maxlength="60" autocomplete="name" value="' + esc(campos.nombre) + '" /></label>' +
+        (e.direccion ? '<label><span>Dirección de entrega</span><input type="text" data-c="direccion" maxlength="120" autocomplete="street-address" value="' + esc(campos.direccion) + '" /></label>' : '') +
+        (pideFecha() ? '<div class="resumen__duo"><label><span>Día preferido</span><input type="date" data-c="fecha" value="' + esc(campos.fecha) + '" /></label><label><span>Hora preferida</span><input type="time" data-c="hora" value="' + esc(campos.hora) + '" /></label></div>' : '') +
+        '<label><span>Nota general (opcional)</span><textarea data-c="general" maxlength="240">' + esc(campos.general) + '</textarea></label>' +
+      '</div>' +
+      '<p class="resumen__error" role="alert" ' + (error ? '' : 'hidden') + '>' + esc(error || '') + '</p>' +
+      '<div class="resumen__acciones"><button type="button" class="botao botao--arroz" data-accion="revisar">Revisar mi pedido</button></div>';
+  }
+
+  function pintaRevision() {
+    const ls = lineas();
+    const e = ent();
+    el.innerHTML =
+      '<h3 class="resumen__titulo">Confirme su pedido</h3>' +
+      '<ul class="resumen__lista">' + ls.map((l) => '<li><b>' + l.qty + ' ×</b> ' + esc(l.it.nombre) + '<i>' + (l.nota.trim() ? 'Nota: ' + esc(l.nota.trim()) : 'Sin nota') + '</i></li>').join('') + '</ul>' +
+      totalHtml() +
+      '<div class="resumen__datos">' +
+        '<p><span>Entrega:</span> ' + esc(e.label) + '</p>' +
+        (e.direccion ? '<p><span>Dirección:</span> ' + esc(campos.direccion.trim()) + '</p>' : '') +
+        (pideFecha() ? '<p><span>Día preferido:</span> ' + esc(fechaBonita(campos.fecha)) + '</p><p><span>Hora preferida:</span> ' + esc(campos.hora) + '</p><p><span>El local confirma el día y la hora.</span></p>' : '') +
+        (campos.nombre.trim() ? '<p><span>Nombre:</span> ' + esc(campos.nombre.trim()) + '</p>' : '') +
+        (campos.general.trim() ? '<p><span>Nota general:</span> ' + esc(campos.general.trim()) + '</p>' : '') +
+      '</div>' +
+      '<label class="resumen__conf"><input type="checkbox" data-accion="confirmo" /><span>Confirmo que este es el pedido que quiero enviar.</span></label>' +
+      '<div class="resumen__acciones"><a class="botao botao--wasabi" data-accion="enviar" role="link" aria-disabled="true" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
+      '<button type="button" class="botao botao--nori" data-accion="editar">Volver a editar</button></div>';
+  }
+
+  function valida() {
+    if (!cuenta()) return 'Agregue al menos un producto.';
+    const e = ent();
+    if (e.direccion && !campos.direccion.trim()) return 'Escriba la dirección de entrega.';
+    if (pideFecha() && (!campos.fecha || !campos.hora)) return 'Indique el día y la hora preferidos para el retiro.';
+    return '';
+  }
+
+  // cantidades y notas por producto
+  sec.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button, a[data-accion]');
+    if (!b) return;
+    const li = b.closest('.pitem');
+    if (li) {
+      const id = li.dataset.id;
+      const e = estado.get(id) || { qty: 0, nota: '' };
+      if (b.classList.contains('pitem__mas')) e.qty = Math.min(e.qty + 1, 20);
+      else if (b.classList.contains('pitem__menos')) e.qty = Math.max(e.qty - 1, 0);
+      else return;
+      estado.set(id, e);
+      if (paso === 'revision') paso = 'edicion';
+      pintaLista(); pintaResumen();
+      return;
+    }
+    const acc = b.dataset.accion;
+    if (acc === 'revisar') {
+      const err = valida();
+      if (err) { pintaResumen(err); return; }
+      paso = 'revision'; pintaResumen();
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (acc === 'editar') { paso = 'edicion'; pintaResumen(); }
+    else if (acc === 'enviar' && b.getAttribute('aria-disabled') === 'true') ev.preventDefault();
+  });
+  sec.addEventListener('input', (ev) => {
+    const t = ev.target;
+    const li = t.closest('.pitem');
+    if (li && t.matches('input[type=text]')) { const e = estado.get(li.dataset.id); if (e) e.nota = t.value; if (paso === 'edicion') pintaResumen(); return; }
+    if (t.dataset.c) campos[t.dataset.c] = t.value;
+  });
+  sec.addEventListener('change', (ev) => {
+    const t = ev.target;
+    if (t.name === 'entrega') { entrega = t.value; paso = 'edicion'; pintaResumen(); }
+    if (t.dataset.c) campos[t.dataset.c] = t.value;
+    if (t.dataset.accion === 'confirmo') {
+      const a = $('a[data-accion=enviar]', el);
+      if (t.checked) { a.href = waUrl(); a.setAttribute('aria-disabled', 'false'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+    }
+  });
+  // la nota de un producto reescribe el resumen solo al salir del campo, para no perder el foco
+  sec.addEventListener('focusout', (ev) => { if (ev.target.closest('.pitem__nota') && paso === 'edicion') pintaResumen(); });
+
+  // barra fija del celular: solo mientras la sección está a la vista y el resumen no
+  const visible = { sec: false, res: false };
+  const actualiza = () => { barra.style.display = ''; barra.classList.toggle('is-oculta', !(visible.sec && !visible.res)); barra.style.visibility = visible.sec && !visible.res ? 'visible' : 'hidden'; };
+  new IntersectionObserver((es) => { visible.sec = es[0].isIntersecting; actualiza(); }, { threshold: 0 }).observe(sec);
+  new IntersectionObserver((es) => { visible.res = es[0].isIntersecting; actualiza(); }, { threshold: 0.15 }).observe(el);
+
+  pintaLista(); pintaResumen(); actualiza();
+  window.__pedido = { mensaje, waUrl };
+})();
+</script>
+  </body>
+</html>
